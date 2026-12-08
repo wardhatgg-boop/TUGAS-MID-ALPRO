@@ -1,0 +1,27 @@
+# Nama  : Muhammad naufal nabil
+# NIM   : 22615072
+# Kelas : B
+# Matkul: Algoritma dan Pemrograman
+
+def buat_kartu_peserta(nama, nim, kelas):
+    # Membersihkan spasi dan mengatur format huruf
+    nama = nama.strip().title()
+    kelas = kelas.strip().upper()
+    
+    # Membentuk kode peserta dari kelas + "-" + 3 karakter terakhir NIM
+    kode = kelas + "-" + nim[-3:]
+    
+    # Menampilkan output dengan label sejajar
+    print(f"{'Nama':<13}: {nama}")
+    print(f"{'NIM':<13}: {nim}")
+    print(f"{'Kelas':<13}: {kelas}")
+    print(f"{'Kode Peserta':<13}: {kode}")
+    print("-" * 30)
+
+# Pengujian Data Uji A
+print("=== Uji Data A ===")
+buat_kartu_peserta(" Naufal ", "024005", " sti-a ")
+
+# Pengujian Data Uji B
+print("=== Uji Data B ===")
+buat_kartu_peserta(" Alex ", "024012", " sti-b ")

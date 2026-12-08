@@ -1,0 +1,32 @@
+# Nama  : Muhammad naufal nabil
+# NIM   : 22615072
+# Kelas : B
+# Matkul: Algoritma dan Pemrograman
+
+def rekap_nilai(data):
+    total = 0.0
+    
+    # Header tabel
+    print(f"{'Nama':<10} | {'Tugas':>7} | {'Kuis':>7} | {'Nilai Akhir':>12}")
+    print("-" * 45)
+    
+    # Satu loop untuk memproses semua tuple dan menjumlahkan total
+    for nama, tugas, kuis in data:
+        akhir = (0.60 * tugas) + (0.40 * kuis)
+        total = total + akhir
+        print(f"{nama:<10} | {tugas:>7.2f} | {kuis:>7.2f} | {akhir:>12.2f}")
+        
+    # Menghitung dan menampilkan rata-rata kelas
+    rata = total / len(data)
+    print("-" * 45)
+    print(f"{'Rata-rata Nilai Akhir Kelas':<30}: {rata:>12.2f}\n")
+
+# Pengujian Data Uji A
+print("=== Uji Data A ===")
+data_a = [("Ayu", 80, 90), ("Budi", 75, 85), ("Citra", 90, 88)]
+rekap_nilai(data_a)
+
+# Pengujian Data Uji B
+print("=== Uji Data B ===")
+data_b = [("Dinda", 100, 90), ("Eko", 60, 70), ("Fani", 85, 75)]
+rekap_nilai(data_b)

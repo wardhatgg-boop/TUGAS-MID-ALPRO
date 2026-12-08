@@ -1,0 +1,34 @@
+# Nama  : Muhammad naufal nabil
+# NIM   : 22615072
+# Kelas : B
+# Matkul: Algoritma dan Pemrograman
+
+def arsip_peserta(peserta_awal, peserta_baru):
+    nama_file = "peserta_praktikum.txt"
+    
+    # 1. Menyusun teks awal satu nama per baris termasuk newline di akhir
+    teks_awal = "\n".join(peserta_awal) + "\n"
+    
+    # 2. Menulis teks awal ke file dengan mode 'w' (write)
+    with open(nama_file, mode="w", encoding="utf-8") as file:
+        file.write(teks_awal)
+        
+    # 3. Menambahkan peserta baru dengan mode 'a' (append)
+    with open(nama_file, mode="a", encoding="utf-8") as file:
+        file.write(peserta_baru + "\n")
+        
+    # 4. Membaca seluruh isi file dengan mode 'r' (read)
+    with open(nama_file, mode="r", encoding="utf-8") as file:
+        isi_file = file.read()
+        
+    print("Isi file peserta_praktikum.txt:")
+    print(isi_file, end="")
+    print("-" * 30)
+
+# Pengujian Data Uji A
+print("=== Uji Data A ===")
+arsip_peserta(["Ayu", "Budi", "Citra"], "Dinda")
+
+# Pengujian Data Uji B
+print("=== Uji Data B ===")
+arsip_peserta(["Eko", "Fani", "Gilang"], "Hana")

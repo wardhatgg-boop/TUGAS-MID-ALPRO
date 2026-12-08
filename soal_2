@@ -1,0 +1,41 @@
+# Nama  : Muhammad naufal nabil
+# NIM   : 22615072
+# Kelas : B
+# Matkul: Algoritma dan Pemrograman
+
+def cetak_nota(produk, jumlah):
+    # Membongkar (unpacking) tuple produk
+    nama_paket, harga = produk
+    
+    # Menghitung subtotal
+    subtotal = harga * jumlah
+    
+    # Percabangan diskon 10% jika subtotal minimal Rp150.000
+    if subtotal >= 150000:
+        diskon = 0.10 * subtotal
+    else:
+        diskon = 0.0
+        
+    # Menghitung total bayar
+    bayar = subtotal - diskon
+    
+    # Menampilkan nota (nama rata kiri, angka rata kanan, 2 desimal)
+    print(f"{'Nama Paket':<12}: {nama_paket:<15}")
+    print(f"{'Jumlah':<12}: {jumlah:>15}")
+    print(f"{'Harga':<12}: {harga:>15,.2f}")
+    print(f"{'Subtotal':<12}: {subtotal:>15,.2f}")
+    print(f"{'Diskon':<12}: {diskon:>15,.2f}")
+    print(f"{'Bayar':<12}: {bayar:>15,.2f}")
+    print("-" * 30)
+
+# Pengujian Data Uji A
+print("=== Uji Data A ===")
+cetak_nota(("Paket Kabel", 25000), 5)
+
+# Pengujian Data Uji B
+print("=== Uji Data B ===")
+cetak_nota(("Paket Kabel", 25000), 6)
+
+# Pengujian Data Uji C
+print("=== Uji Data C ===")
+cetak_nota(("Paket Sensor", 37500.50), 4)
